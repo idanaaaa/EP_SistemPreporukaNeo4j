@@ -4,6 +4,11 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar('proizvodi')}"></nav>
 
+<style>
+    .kartica-proizvoda { transition: transform .15s ease, box-shadow .15s ease; }
+    .kartica-proizvoda:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important; }
+</style>
+
 <main class="container">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="m-0">Proizvodi</h1>
@@ -17,7 +22,7 @@
                    th:value="${naziv}">
         </div>
         <div class="col-sm-4">
-            <select name="kategorijaId" class="form-select">
+            <select name="kategorijaId" class="form-select" onchange="this.form.submit()">
                 <option value="">Sve kategorije</option>
                 <option th:each="k : ${kategorije}" th:value="${k.id}" th:text="${k.naziv}"
                         th:selected="${k.id == kategorijaId}">Kategorija</option>
@@ -29,32 +34,42 @@
         </div>
     </form>
 
-    <table class="table table-hover align-middle">
-        <thead>
-        <tr>
-            <th>Naziv</th>
-            <th>Kategorije</th>
-            <th class="text-end">Cijena</th>
-            <th class="text-end">Na stanju</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="p : ${proizvodi}">
-            <td><a th:href="@{/proizvodi/{id}(id=${p.id})}" th:text="${p.naziv}">Naziv</a></td>
-            <td>
-                <span th:each="k : ${p.kategorije}" class="badge text-bg-light border me-1"
-                      th:text="${k.naziv}">Kategorija</span>
-            </td>
-            <td class="text-end"
-                th:text="${#numbers.formatDecimal(p.cijena, 1, 'POINT', 2, 'COMMA')} + ' KM'">0,00 KM</td>
-            <td class="text-end" th:classappend="${p.naStanju < 10} ? 'text-danger fw-semibold'"
-                th:text="${p.naStanju}">0</td>
-        </tr>
-        <tr th:if="${#lists.isEmpty(proizvodi)}">
-            <td colspan="4" class="text-muted">Nema proizvoda za zadanu pretragu.</td>
-        </tr>
-        </tbody>
-    </table>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+        <div th:each="p : ${proizvodi}" class="col">
+            <div class="card h-100 shadow-sm kartica-proizvoda">
+
+                <div class="bg-light d-flex align-items-center justify-content-center text-muted"
+                     style="height: 200px; overflow: hidden">
+                    <img th:if="${p.slikaUrl != null}" th:src="${p.slikaUrl}" th:alt="${p.naziv}"
+                         class="w-100 h-100" style="object-fit: cover" loading="lazy"
+                         onerror="this.style.display='none'">
+                    <span th:if="${p.slikaUrl == null}">Bez slike</span>
+                </div>
+
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-2">
+                        <span th:each="k : ${p.kategorije}" class="badge text-bg-light border me-1"
+                              th:text="${k.naziv}">Kategorija</span>
+                    </div>
+
+                    <h5 class="card-title">
+                        <a th:href="@{/proizvodi/{id}(id=${p.id})}" th:text="${p.naziv}"
+                           class="stretched-link text-decoration-none text-dark">Naziv</a>
+                    </h5>
+
+                    <div class="mt-auto d-flex justify-content-between align-items-center">
+                        <span class="fs-5 fw-bold text-success"
+                              th:text="${#numbers.formatDecimal(p.cijena, 1, 'POINT', 2, 'COMMA')} + ' KM'">0,00 KM</span>
+                        <span th:if="${p.naStanju == 0}" class="badge text-bg-danger">Nema na stanju</span>
+                        <span th:if="${p.naStanju > 0 and p.naStanju < 10}" class="badge text-bg-warning"
+                              th:text="'Još ' + ${p.naStanju} + ' kom'">Još 5 kom</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p th:if="${#lists.isEmpty(proizvodi)}" class="text-muted">Nema proizvoda za zadanu pretragu.</p>
 </main>
 </body>
 </html>

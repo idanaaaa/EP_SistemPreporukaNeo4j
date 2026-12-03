@@ -21,6 +21,12 @@
             <label for="opis" class="form-label">Opis</label>
             <textarea th:field="*{opis}" class="form-control" rows="3"></textarea>
         </div>
+        <div class="mb-3">
+            <label for="slikaUrl" class="form-label">Link do slike</label>
+            <input type="url" th:field="*{slikaUrl}" class="form-control" th:errorclass="is-invalid"
+                   maxlength="500" placeholder="https://...">
+            <div class="invalid-feedback" th:errors="*{slikaUrl}">Greška</div>
+        </div>
         <div class="row">
             <div class="col-sm-6 mb-3">
                 <label for="cijena" class="form-label">Cijena (KM)</label>

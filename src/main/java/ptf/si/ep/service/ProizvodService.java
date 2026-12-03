@@ -94,6 +94,7 @@ public class ProizvodService {
 
         proizvod.setNaziv(request.getNaziv().trim());
         proizvod.setOpis(request.getOpis() == null || request.getOpis().isBlank() ? null : request.getOpis().trim());
+        proizvod.setSlikaUrl(request.getSlikaUrl() == null || request.getSlikaUrl().isBlank() ? null : request.getSlikaUrl().trim());
         proizvod.setCijena(request.getCijena());
         proizvod.setNaStanju(request.getNaStanju());
         proizvod.getKategorijas().clear();

@@ -20,6 +20,9 @@ public class ProizvodRequest {
 
     private String opis;
 
+    @Size(max = 500, message = "Link do slike može imati najviše 500 znakova")
+    private String slikaUrl;
+
     @NotNull(message = "Cijena je obavezna")
     @DecimalMin(value = "0.00", message = "Cijena mora biti 0 ili veća")
     private BigDecimal cijena;
@@ -34,6 +37,7 @@ public class ProizvodRequest {
         ProizvodRequest request = new ProizvodRequest();
         request.setNaziv(dto.naziv());
         request.setOpis(dto.opis());
+        request.setSlikaUrl(dto.slikaUrl());
         request.setCijena(dto.cijena());
         request.setNaStanju(dto.naStanju());
         request.setKategorijaIds(new ArrayList<>(dto.kategorije().stream().map(KategorijaDto::id).toList()));
