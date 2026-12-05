@@ -58,5 +58,24 @@
     <div th:if="${greska}" class="alert alert-danger" th:text="${greska}">Greška</div>
 </div>
 
+<section th:fragment="preporuke(naslov, proizvodi, praznaPoruka)" class="mt-5">
+    <h2 class="h4 mb-3" th:text="${naslov}">Preporuke</h2>
+    <div th:if="${#lists.isEmpty(proizvodi)}" class="text-muted" th:text="${praznaPoruka}">Nema preporuka.</div>
+    <div class="row row-cols-2 row-cols-md-4 g-3" th:unless="${#lists.isEmpty(proizvodi)}">
+        <div class="col" th:each="p : ${proizvodi}">
+            <a th:href="@{/proizvodi/{id}(id=${p.id})}" class="card h-100 text-decoration-none text-reset shadow-sm">
+                <img th:if="${p.slikaUrl != null}" th:src="${p.slikaUrl}" th:alt="${p.naziv}"
+                     class="card-img-top bg-light" style="height: 120px; object-fit: cover"
+                     onerror="this.style.display='none'">
+                <div class="card-body">
+                    <div class="fw-semibold" th:text="${p.naziv}">Proizvod</div>
+                    <div class="text-muted small"
+                         th:text="${#numbers.formatDecimal(p.cijena, 1, 'POINT', 2, 'COMMA')} + ' KM'">0,00 KM</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
 </body>
 </html>
