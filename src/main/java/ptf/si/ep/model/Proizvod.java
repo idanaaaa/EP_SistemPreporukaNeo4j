@@ -32,6 +32,8 @@ public class Proizvod {
     @Column(name = "na_stanju", nullable = false)
     private Integer naStanju = 0;
 
+
+
     @Column(name = "slika_url", length = 500)
     private String slikaUrl;
 

@@ -11,7 +11,6 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-// Klasa (ne record) jer je koristi i Thymeleaf forma - th:field traži gettere i settere
 @Data
 public class ProizvodRequest {
     @NotBlank(message = "Naziv proizvoda je obavezan")

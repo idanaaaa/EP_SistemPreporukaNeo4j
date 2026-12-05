@@ -26,7 +26,7 @@ public class ProizvodService {
     private final ProizvodRepository proizvodRepository;
     private final KategorijaRepository kategorijaRepository;
 
-    // Oba filtera su opcionalna; bez njih vraća sve proizvode po nazivu
+
     public List<ProizvodDto> findAll(String naziv, Long kategorijaId) {
         boolean imaNaziv = naziv != null && !naziv.isBlank();
         List<Proizvod> proizvodi;
@@ -47,7 +47,7 @@ public class ProizvodService {
         return ProizvodDto.from(findOrThrow(id));
     }
 
-    // Proizvodi koji više ne postoje se jednostavno preskaču
+
     public List<ProizvodDto> findAllById(Collection<Long> ids) {
         return proizvodRepository.findAllById(ids).stream().map(ProizvodDto::from).toList();
     }
@@ -77,7 +77,7 @@ public class ProizvodService {
     @Transactional
     public void delete(Long id) {
         Proizvod proizvod = findOrThrow(id);
-        // Stavke narudžbi čuvaju historiju kupovine, pa se prodani proizvod ne smije obrisati
+
         if (!proizvod.getStavkaNarudzbes().isEmpty()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "Proizvod '" + proizvod.getNaziv() + "' se nalazi u narudžbama i ne može se obrisati");

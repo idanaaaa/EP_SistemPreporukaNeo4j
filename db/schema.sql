@@ -8,7 +8,6 @@ CREATE TABLE kupac (
                        kreirano       DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- 1 : 1 s kupcem: posebna FK kolona s UNIQUE ograničenjem
 CREATE TABLE profil (
                         id       BIGINT AUTO_INCREMENT PRIMARY KEY,
                         kupac_id BIGINT NOT NULL UNIQUE,
@@ -27,7 +26,8 @@ CREATE TABLE proizvod (
                           naziv     VARCHAR(120)  NOT NULL,
                           opis      TEXT,
                           cijena    DECIMAL(10,2) NOT NULL,
-                          na_stanju INT NOT NULL DEFAULT 0
+                          na_stanju INT NOT NULL DEFAULT 0,
+                          slika_url VARCHAR(500)
 ) ENGINE=InnoDB;
 
 -- M : N međutabela
@@ -48,7 +48,6 @@ CREATE TABLE narudzba (
                           CONSTRAINT fk_narudzba_kupac FOREIGN KEY (kupac_id) REFERENCES kupac(id)
 ) ENGINE=InnoDB;
 
--- M : N s atributima (količina, cijena) = poseban entitet
 CREATE TABLE stavka_narudzbe (
                                  id          BIGINT AUTO_INCREMENT PRIMARY KEY,
                                  narudzba_id BIGINT NOT NULL,
