@@ -2,12 +2,15 @@ package ptf.si.ep.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import ptf.si.ep.dto.ProizvodDto;
 import ptf.si.ep.dto.ProizvodRequest;
+import ptf.si.ep.event.ProizvodObrisan;
+import ptf.si.ep.event.ProizvodSacuvan;
 import ptf.si.ep.model.Kategorija;
 import ptf.si.ep.model.Proizvod;
 import ptf.si.ep.repository.KategorijaRepository;
@@ -25,7 +28,7 @@ public class ProizvodService {
 
     private final ProizvodRepository proizvodRepository;
     private final KategorijaRepository kategorijaRepository;
-
+    private final ApplicationEventPublisher events;
 
     public List<ProizvodDto> findAll(String naziv, Long kategorijaId) {
         boolean imaNaziv = naziv != null && !naziv.isBlank();
@@ -64,6 +67,8 @@ public class ProizvodService {
     public ProizvodDto create(ProizvodRequest request) {
         Proizvod proizvod = new Proizvod();
         primijeni(proizvod, request);
+        ProizvodDto dto = ProizvodDto.from(proizvodRepository.save(proizvod));
+        events.publishEvent(new ProizvodSacuvan(dto));
         return ProizvodDto.from(proizvodRepository.save(proizvod));
     }
 
@@ -71,6 +76,8 @@ public class ProizvodService {
     public ProizvodDto update(Long id, ProizvodRequest request) {
         Proizvod proizvod = findOrThrow(id);
         primijeni(proizvod, request);
+        ProizvodDto dto = ProizvodDto.from(proizvod);
+        events.publishEvent(new ProizvodSacuvan(dto));
         return ProizvodDto.from(proizvod);
     }
 
@@ -83,6 +90,7 @@ public class ProizvodService {
                     "Proizvod '" + proizvod.getNaziv() + "' se nalazi u narudžbama i ne može se obrisati");
         }
         proizvodRepository.delete(proizvod);
+        events.publishEvent(new ProizvodObrisan(id));
     }
 
     private void primijeni(Proizvod proizvod, ProizvodRequest request) {

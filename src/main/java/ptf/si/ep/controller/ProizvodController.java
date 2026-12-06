@@ -17,7 +17,6 @@ public class ProizvodController {
 
     private final ProizvodService proizvodService;
 
-    // GET /api/proizvodi?naziv=laptop&kategorijaId=1
     @GetMapping
     public List<ProizvodDto> getAll(@RequestParam(required = false) String naziv,
                                     @RequestParam(required = false) Long kategorijaId) {

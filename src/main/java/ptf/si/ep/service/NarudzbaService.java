@@ -1,6 +1,7 @@
 package ptf.si.ep.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -8,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import ptf.si.ep.dto.NarudzbaDto;
 import ptf.si.ep.dto.NarudzbaRequest;
+import ptf.si.ep.event.NarudzbaSacuvana;
 import ptf.si.ep.model.*;
 import ptf.si.ep.repository.KupacRepository;
 import ptf.si.ep.repository.NarudzbaRepository;
@@ -27,6 +29,7 @@ public class NarudzbaService {
     private final StavkaNarudzbeRepository stavkaRepository;
     private final KupacRepository kupacRepository;
     private final ProizvodRepository proizvodRepository;
+    private final ApplicationEventPublisher events;
 
     public List<NarudzbaDto> findAll(String status, Long kupacId) {
         List<Narudzba> narudzbe;
@@ -84,6 +87,8 @@ public class NarudzbaService {
             ukupno = ukupno.add(proizvod.getCijena().multiply(BigDecimal.valueOf(zahtjev.kolicina())));
         }
         narudzba.setUkupno(ukupno);
+        NarudzbaDto dto = NarudzbaDto.from(narudzba);
+        events.publishEvent(new NarudzbaSacuvana(dto));
         return NarudzbaDto.from(narudzba);
     }
 
@@ -102,6 +107,8 @@ public class NarudzbaService {
                     s.getProizvod().setNaStanju(s.getProizvod().getNaStanju() + s.getKolicina()));
         }
         narudzba.setStatus(novi.name());
+        NarudzbaDto dto = NarudzbaDto.from(narudzba);
+        events.publishEvent(new NarudzbaSacuvana(dto));
         return NarudzbaDto.from(narudzba);
     }
 

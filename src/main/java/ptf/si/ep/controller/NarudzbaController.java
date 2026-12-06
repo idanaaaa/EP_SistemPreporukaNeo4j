@@ -33,7 +33,6 @@ public class NarudzbaController {
         return narudzbaService.findById(id, korisnik);
     }
 
-    // { "stavke": [ { "proizvodId": 2, "kolicina": 3 } ] }
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public NarudzbaDto create(@Valid @RequestBody NarudzbaRequest request,
@@ -41,7 +40,6 @@ public class NarudzbaController {
         return narudzbaService.create(korisnik.getId(), request);
     }
 
-    // { "status": "POSLANA" }
     @PatchMapping("/{id}/status")
     public NarudzbaDto promijeniStatus(@PathVariable Long id, @Valid @RequestBody StatusRequest request) {
         return narudzbaService.promijeniStatus(id, request.status());

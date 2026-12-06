@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.Map;
 import java.util.TreeMap;
 
-// Vraća poruke iz @Valid anotacija po poljima: { "greske": { "naziv": "Naziv proizvoda je obavezan" } }
 @RestControllerAdvice(basePackages = "ptf.si.ep.controller")
 public class ApiExceptionHandler {
 
