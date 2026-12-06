@@ -1,11 +1,21 @@
 <!DOCTYPE html>
-<html lang="bs" xmlns:th="http://www.thymeleaf.org">
+<html lang="bs" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/layout :: head('Početna')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar('pocetna')}"></nav>
 
 <main class="container">
-    <h1 class="mb-4">EP Shop</h1>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="m-0">EP Shop</h1>
+        <form sec:authorize="hasRole('ADMIN')" th:action="@{/preporuke/sinhronizuj}" method="post">
+            <button type="submit" class="btn btn-sm btn-outline-secondary">Sinhronizuj Neo4j</button>
+        </form>
+    </div>
+    <div th:replace="~{fragments/layout :: poruke}"></div>
+
+    <th:block th:if="${preporuceno != null}">
+        <div th:replace="~{fragments/layout :: preporuke('Preporučeno za vas', ${preporuceno}, 'Naručite nešto da dobijete preporuke.')}"></div>
+    </th:block>
 
     <div class="row g-4">
         <div class="col-md-6">

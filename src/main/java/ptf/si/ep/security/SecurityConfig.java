@@ -46,7 +46,7 @@ public class SecurityConfig {
     public SecurityFilterChain webFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/proizvodi/novi", "/proizvodi/*/uredi", "/kategorije/*/uredi").hasRole(ADMIN)
+                        .requestMatchers("/proizvodi/novi", "/proizvodi/*/uredi", "/kategorije/*/uredi", "/preporuke/**").hasRole(ADMIN)
                         .requestMatchers(HttpMethod.GET, "/proizvodi", "/proizvodi/*", "/kategorije").permitAll()
                         .requestMatchers("/proizvodi/**", "/kategorije/**", "/narudzbe/*/status").hasRole(ADMIN)
                         .requestMatchers("/", "/error", "/prijava", "/registracija").permitAll()
