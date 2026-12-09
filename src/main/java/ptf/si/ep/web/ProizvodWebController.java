@@ -11,6 +11,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import ptf.si.ep.dto.ProizvodDto;
 import ptf.si.ep.dto.ProizvodRequest;
 import ptf.si.ep.service.KategorijaService;
+import ptf.si.ep.service.PreporukaService;
 import ptf.si.ep.service.ProizvodService;
 
 @Controller
@@ -20,6 +21,7 @@ public class ProizvodWebController {
 
     private final ProizvodService proizvodService;
     private final KategorijaService kategorijaService;
+    private final PreporukaService preporukaService;
 
     @GetMapping
     public String lista(@RequestParam(required = false) String naziv,
@@ -35,6 +37,8 @@ public class ProizvodWebController {
     @GetMapping("/{id}")
     public String detalji(@PathVariable Long id, Model model) {
         model.addAttribute("proizvod", proizvodService.findById(id));
+        model.addAttribute("kupciSuKupili", preporukaService.kupciKojiSuKupiliKupiliSu(id, 4));
+        model.addAttribute("slicni", preporukaService.slicniProizvodi(id, 4));
         return "proizvodi/detalji";
     }
 
@@ -90,7 +94,6 @@ public class ProizvodWebController {
         }
     }
 
-    // Ista forma služi za dodavanje (id == null) i uređivanje
     private String forma(Model model, Long id, ProizvodRequest request, String greska) {
         model.addAttribute("id", id);
         model.addAttribute("proizvod", request);

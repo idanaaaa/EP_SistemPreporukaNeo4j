@@ -46,6 +46,8 @@
             <button type="submit" class="btn btn-outline-danger">Obriši</button>
         </form>
     </div>
+    <div th:replace="~{fragments/layout :: preporuke('Kupci koji su kupili ovo kupili su i', ${kupciSuKupili}, 'Još nema dovoljno kupovina za ovu preporuku.')}"></div>
+    <div th:replace="~{fragments/layout :: preporuke('Slični proizvodi', ${slicni}, 'Nema sličnih proizvoda.')}"></div>
 </main>
 </body>
 </html>
