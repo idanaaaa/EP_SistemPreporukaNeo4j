@@ -79,7 +79,12 @@ INSERT INTO narudzba (id, kupac_id, status, ukupno, kreirano) VALUES
                                                                   (4, 1, 'U_OBRADI',    119.00, '2026-10-18 19:30:00'),
                                                                   (5, 4, 'ISPORUCENA',  989.00, '2026-08-25 12:00:00'),
                                                                   (6, 5, 'OTKAZANA',    799.00, '2026-10-05 15:25:00'),
-                                                                  (7, 6, 'NOVA',        578.00, '2026-10-22 21:10:00');
+                                                                  (7, 6, 'NOVA',        578.00, '2026-10-22 21:10:00'),
+                                                                  -- Dodatne narudžbe: isti proizvodi u više narudžbi, da preporuke imaju podatke
+                                                                  (8, 2, 'ISPORUCENA', 1538.90, '2026-10-25 10:00:00'),
+                                                                  (9, 3, 'POSLANA',      74.90, '2026-10-26 11:00:00'),
+                                                                  (10, 4, 'ISPORUCENA', 1527.00, '2026-10-27 12:00:00'),
+                                                                  (11, 6, 'NOVA',         64.90, '2026-10-28 13:00:00');
 
 -- Order items (cijena = product price at the time of purchase)
 INSERT INTO stavka_narudzbe (id, narudzba_id, proizvod_id, kolicina, cijena) VALUES
@@ -95,7 +100,15 @@ INSERT INTO stavka_narudzbe (id, narudzba_id, proizvod_id, kolicina, cijena) VAL
                                                                                  (10, 5, 11, 2,   45.00),
                                                                                  (11, 6, 5,  1,  799.00),
                                                                                  (12, 7, 3,  1,  129.00),
-                                                                                 (13, 7, 4,  1,  449.00);
+                                                                                 (13, 7, 4,  1,  449.00),
+                                                                                 (14, 8,  1, 1, 1499.00),
+                                                                                 (15, 8,  2, 1,   39.90),
+                                                                                 (16, 9,  2, 1,   39.90),
+                                                                                 (17, 9,  8, 1,   35.00),
+                                                                                 (18, 10, 1, 1, 1499.00),
+                                                                                 (19, 10, 13, 1,  28.00),
+                                                                                 (20, 11, 9, 1,   25.00),
+                                                                                 (21, 11, 2, 1,   39.90);
 
 -- Demo nalozi (BCrypt hash): svi kupci imaju lozinku lozinka123, a admin@epshop.ba lozinku admin1234
 UPDATE kupac SET lozinka = '$2a$10$r8Cu0GbSPlsoNnlxRncGj.KcZ6O9xbo6wJh/1QGbBXDXC72hKusVC';
