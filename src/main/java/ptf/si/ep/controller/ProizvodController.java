@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import ptf.si.ep.dto.ProizvodDto;
 import ptf.si.ep.dto.ProizvodRequest;
+import ptf.si.ep.service.PreporukaService;
 import ptf.si.ep.service.ProizvodService;
 
 import java.util.List;
@@ -16,6 +17,7 @@ import java.util.List;
 public class ProizvodController {
 
     private final ProizvodService proizvodService;
+    private final PreporukaService preporukaService;
 
     @GetMapping
     public List<ProizvodDto> getAll(@RequestParam(required = false) String naziv,
@@ -26,6 +28,16 @@ public class ProizvodController {
     @GetMapping("/{id}")
     public ProizvodDto getById(@PathVariable Long id) {
         return proizvodService.findById(id);
+    }
+
+    @GetMapping("/{id}/preporuke")
+    public List<ProizvodDto> getPreporuke(@PathVariable Long id,
+                                          @RequestParam(defaultValue = "kupci") String tip,
+                                          @RequestParam(defaultValue = "4") int limit) {
+        proizvodService.findById(id); // 404 ako proizvod ne postoji
+        return "slicni".equals(tip)
+                ? preporukaService.slicniProizvodi(id, limit)
+                : preporukaService.kupciKojiSuKupiliKupiliSu(id, limit);
     }
 
     @GetMapping("/pred-nestankom")
