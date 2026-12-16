@@ -1,6 +1,7 @@
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
+USE shop_db;
 TRUNCATE TABLE stavka_narudzbe;
 TRUNCATE TABLE narudzba;
 TRUNCATE TABLE profil;
@@ -13,12 +14,12 @@ SET FOREIGN_KEY_CHECKS = 1;
 
 -- Categories
 INSERT INTO kategorija (id, naziv) VALUES
-                                       (1, 'Electronics'),
-                                       (2, 'Computers & Accessories'),
-                                       (3, 'Home Appliances'),
-                                       (4, 'Books'),
-                                       (5, 'Sports & Outdoors'),
-                                       (6, 'Food & Groceries');
+                                       (1, 'TV, audio i gaming'),
+                                       (2, 'Računari i oprema'),
+                                       (3, 'Mali kućanski aparati'),
+                                       (4, 'Telefoni i tableti'),
+                                       (5, 'Smart home, grijanje i hlađenje'),
+                                       (6, 'Bijela tehnika');
 
 -- Products (prices in BAM)
 INSERT INTO proizvod (id, naziv, opis, cijena, na_stanju) VALUES
@@ -29,29 +30,29 @@ INSERT INTO proizvod (id, naziv, opis, cijena, na_stanju) VALUES
                                                               (5,  'Samsung Galaxy A55 Smartphone', 'Phone with 128 GB storage and a triple camera.', 799.00, 15),
                                                               (6,  'Espresso Machine', 'Espresso machine with 15 bar pressure and a milk frother.', 349.00, 10),
                                                               (7,  'Bosch Vacuum Cleaner', 'Bagless vacuum cleaner, 700 W.', 259.00, 7),
-                                                              (8,  'Copper Coffee Pot', 'Handmade copper coffee pot from Bascarsija, serves 4.', 35.00, 40),
-                                                              (9,  'The Bridge on the Drina - Ivo Andric', 'Novel, hardcover.', 25.00, 30),
-                                                              (10, 'Death and the Dervish - Mesa Selimovic', 'Novel, hardcover.', 27.50, 25),
-                                                              (11, 'Football', 'Size 5 ball for play on grass.', 45.00, 35),
-                                                              (12, 'Mountain Bike', 'Bike with an aluminium frame and 21 gears.', 899.00, 5),
-                                                              (13, 'Wildflower Honey 1 kg', 'Local honey from the mountains around Konjic.', 28.00, 60),
-                                                              (14, 'Ground Coffee 500 g', 'Roasted and ground coffee for brewing in a coffee pot.', 12.50, 100);
+                                                              (8,  'Električno kuhalo za vodu', 'Kuhalo od 1,7 l s automatskim isključivanjem.', 35.00, 40),
+                                                              (9,  'USB-C punjač 25 W', 'Brzi punjač za telefone i tablete.', 25.00, 30),
+                                                              (10, 'Powerbank 10000 mAh', 'Prenosiva baterija s dva USB izlaza.', 27.50, 25),
+                                                              (11, 'Bluetooth zvučnik', 'Prenosivi zvučnik, do 10 sati reprodukcije.', 45.00, 35),
+                                                              (12, 'Gorenje frižider', 'Kombinovani frižider sa zamrzivačem.', 899.00, 5),
+                                                              (13, 'Pametna LED sijalica', 'Wi-Fi sijalica, upravljanje preko telefona.', 28.00, 60),
+                                                              (14, 'Pametna utičnica', 'Wi-Fi utičnica s tajmerom.', 12.50, 100);
 
 INSERT INTO proizvod_kategorija (proizvod_id, kategorija_id) VALUES
-                                                                 (1, 1), (1, 2),
-                                                                 (2, 1), (2, 2),
-                                                                 (3, 1), (3, 2),
-                                                                 (4, 1), (4, 2),
-                                                                 (5, 1),
+                                                                 (1, 2),
+                                                                 (2, 2),
+                                                                 (3, 2),
+                                                                 (4, 2),
+                                                                 (5, 4),
                                                                  (6, 3),
                                                                  (7, 3),
                                                                  (8, 3),
                                                                  (9, 4),
                                                                  (10, 4),
-                                                                 (11, 5),
-                                                                 (12, 5),
-                                                                 (13, 6),
-                                                                 (14, 6);
+                                                                 (11, 1),
+                                                                 (12, 6),
+                                                                 (13, 5),
+                                                                 (14, 5);
 
 -- Customers
 INSERT INTO kupac (id, ime, email, ulica, grad, postanski_broj, kreirano) VALUES
