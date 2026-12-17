@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import ptf.si.ep.dto.ProizvodDto;
 import ptf.si.ep.dto.ProizvodRequest;
 import ptf.si.ep.service.PreporukaService;
@@ -30,16 +31,6 @@ public class ProizvodController {
         return proizvodService.findById(id);
     }
 
-    @GetMapping("/{id}/preporuke")
-    public List<ProizvodDto> getPreporuke(@PathVariable Long id,
-                                          @RequestParam(defaultValue = "kupci") String tip,
-                                          @RequestParam(defaultValue = "4") int limit) {
-        proizvodService.findById(id); // 404 ako proizvod ne postoji
-        return "slicni".equals(tip)
-                ? preporukaService.slicniProizvodi(id, limit)
-                : preporukaService.kupciKojiSuKupiliKupiliSu(id, limit);
-    }
-
     @GetMapping("/pred-nestankom")
     public List<ProizvodDto> getPredNestankom(@RequestParam(defaultValue = "10") int prag) {
         return proizvodService.findPredNestankom(prag);
@@ -48,6 +39,17 @@ public class ProizvodController {
     @GetMapping("/najprodavaniji")
     public List<ProizvodDto> getNajprodavanije(@RequestParam(defaultValue = "5") int limit) {
         return proizvodService.findNajprodavanije(limit);
+    }
+    @GetMapping("/{id}/preporuke")
+    public List<ProizvodDto> getPreporuke(@PathVariable Long id,
+                                          @RequestParam(defaultValue = "kupci") String tip,
+                                          @RequestParam(defaultValue = "4") int limit) {
+        proizvodService.findById(id); // 404 ako proizvod ne postoji
+        return switch (tip) {
+            case "kupci" -> preporukaService.kupciKojiSuKupiliKupiliSu(id, limit);
+            case "slicni" -> preporukaService.slicniProizvodi(id, limit);
+            default -> throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "tip mora biti kupci ili slicni");
+        };
     }
 
     @PostMapping
