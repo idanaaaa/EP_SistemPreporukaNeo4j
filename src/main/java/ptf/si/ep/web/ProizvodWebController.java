@@ -13,6 +13,7 @@ import ptf.si.ep.dto.ProizvodRequest;
 import ptf.si.ep.service.KategorijaService;
 import ptf.si.ep.service.PreporukaService;
 import ptf.si.ep.service.ProizvodService;
+import ptf.si.ep.service.PreporukaService;
 
 @Controller
 @RequestMapping("/proizvodi")

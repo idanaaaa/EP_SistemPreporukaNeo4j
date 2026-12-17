@@ -18,11 +18,11 @@ public class PocetnaWebController {
 
     @GetMapping("/")
     public String pocetna(@AuthenticationPrincipal PrijavljeniKorisnik korisnik, Model model) {
-        if (korisnik != null) {
-            model.addAttribute("preporuceno", preporukaService.zaKupca(korisnik.getId(), 4));
-        }
         model.addAttribute("predNestankom", proizvodService.findPredNestankom(10));
         model.addAttribute("najprodavaniji", proizvodService.findNajprodavanije(5));
+        if (korisnik != null && !korisnik.isAdmin()) {
+            model.addAttribute("preporuceno", preporukaService.zaKupca(korisnik.getId(), 4));
+        }
         return "index";
     }
 }
