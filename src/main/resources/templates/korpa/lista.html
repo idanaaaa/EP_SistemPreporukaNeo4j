@@ -1,62 +1,88 @@
 <!DOCTYPE html>
-<html lang="bs" xmlns:th="http://www.thymeleaf.org">
+<html lang="bs" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/layout :: head('Korpa')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar('korpa')}"></nav>
 
-<main class="container">
-    <h1 class="mb-4">Korpa</h1>
+<main class="container" id="sadrzaj">
+    <header class="page-head d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+        <div>
+            <h1>Korpa</h1>
+            <p class="lead-sm" th:unless="${#lists.isEmpty(stavke)}">Provjerite proizvode i količine prije narudžbe.</p>
+        </div>
+        <div class="steps" th:unless="${#lists.isEmpty(stavke)}" aria-label="Koraci narudžbe">
+            <span class="step current"><span class="num">1</span>Korpa</span><span class="sep"></span>
+            <span class="step"><span class="num">2</span>Potvrda</span><span class="sep"></span>
+            <span class="step"><span class="num">3</span>Gotovo</span>
+        </div>
+    </header>
     <div th:replace="~{fragments/layout :: poruke}"></div>
 
-    <p th:if="${#lists.isEmpty(stavke)}" class="text-muted">
-        Korpa je prazna. <a th:href="@{/proizvodi}">Pogledajte proizvode.</a>
-    </p>
+    <div th:if="${#lists.isEmpty(stavke)}" class="card">
+        <div class="empty-state">
+            <span class="icon-chip"><i class="bi bi-bag" aria-hidden="true"></i></span>
+            <h3>Vaša korpa je prazna</h3>
+            <p>Pogledajte ponudu i dodajte proizvode koji vam se sviđaju.</p>
+            <a th:href="@{/proizvodi}" class="btn btn-primary">Pogledaj proizvode</a>
+        </div>
+    </div>
 
-    <th:block th:unless="${#lists.isEmpty(stavke)}">
-        <table class="table align-middle">
-            <thead>
-            <tr>
-                <th>Proizvod</th>
-                <th class="text-end">Cijena</th>
-                <th style="width: 200px">Količina</th>
-                <th class="text-end">Iznos</th>
-                <th></th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="s : ${stavke}">
-                <td><a th:href="@{/proizvodi/{id}(id=${s.proizvod.id})}" th:text="${s.proizvod.naziv}">Naziv</a></td>
-                <td class="text-end"
-                    th:text="${#numbers.formatDecimal(s.proizvod.cijena, 1, 'POINT', 2, 'COMMA')} + ' KM'">0,00 KM</td>
-                <td>
-                    <form th:action="@{/korpa/{id}/kolicina(id=${s.proizvod.id})}" method="post" class="input-group">
-                        <input type="number" name="kolicina" class="form-control" min="1"
-                               th:max="${s.proizvod.naStanju}" th:value="${s.kolicina}" aria-label="Količina">
-                        <button type="submit" class="btn btn-outline-secondary">Promijeni</button>
-                    </form>
-                </td>
-                <td class="text-end"
-                    th:text="${#numbers.formatDecimal(s.iznos, 1, 'POINT', 2, 'COMMA')} + ' KM'">0,00 KM</td>
-                <td class="text-end">
-                    <form th:action="@{/korpa/{id}/ukloni(id=${s.proizvod.id})}" method="post">
-                        <button type="submit" class="btn btn-sm btn-outline-danger">Ukloni</button>
-                    </form>
-                </td>
-            </tr>
-            </tbody>
-            <tfoot>
-            <tr>
-                <th colspan="3" class="text-end">Ukupno</th>
-                <th class="text-end"
-                    th:text="${#numbers.formatDecimal(ukupno, 1, 'POINT', 2, 'COMMA')} + ' KM'">0,00 KM</th>
-                <th></th>
-            </tr>
-            </tfoot>
-        </table>
+    <div class="row g-4" th:unless="${#lists.isEmpty(stavke)}">
+        <div class="col-lg-8">
+            <div class="card">
+                <ul class="list-group list-group-flush">
+                    <li th:each="s : ${stavke}" class="list-group-item py-3">
+                        <div class="d-flex gap-3 align-items-center flex-wrap flex-md-nowrap">
+                            <div th:replace="~{fragments/layout :: slika(${s.proizvod}, 'xs')}"></div>
+                            <div class="flex-grow-1" style="min-width: 160px">
+                                <a th:href="@{/proizvodi/{id}(id=${s.proizvod.id})}" class="fw-semibold text-body"
+                                   th:text="${s.proizvod.naziv}">Naziv</a>
+                                <div class="small text-muted"
+                                     th:text="${#numbers.formatDecimal(s.proizvod.cijena, 1, 'POINT', 2, 'COMMA')} + ' KM / kom'">0,00 KM</div>
+                            </div>
+                            <form th:action="@{/korpa/{id}/kolicina(id=${s.proizvod.id})}" method="post"
+                                  class="qty-form d-flex gap-1 align-items-center">
+                                <input type="number" name="kolicina" class="form-control form-control-sm" min="1"
+                                       th:max="${s.proizvod.naStanju}" th:value="${s.kolicina}"
+                                       th:attr="aria-label='Količina: ' + ${s.proizvod.naziv}">
+                                <button type="submit" class="btn btn-light btn-sm" title="Ažuriraj količinu">
+                                    <i class="bi bi-arrow-repeat" aria-hidden="true"></i><span class="visually-hidden">Promijeni</span></button>
+                            </form>
+                            <div class="text-end fw-bold" style="min-width: 110px"
+                                 th:text="${#numbers.formatDecimal(s.iznos, 1, 'POINT', 2, 'COMMA')} + ' KM'">0,00 KM</div>
+                            <form th:action="@{/korpa/{id}/ukloni(id=${s.proizvod.id})}" method="post">
+                                <button type="submit" class="btn btn-ghost btn-sm text-danger" title="Ukloni iz korpe"
+                                        th:attr="aria-label='Ukloni ' + ${s.proizvod.naziv}">
+                                    <i class="bi bi-trash" aria-hidden="true"></i></button>
+                            </form>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <a th:href="@{/proizvodi}" class="d-inline-block mt-3 fw-semibold">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Nastavi kupovinu</a>
+        </div>
 
-        <a th:href="@{/korpa/potvrda}" class="btn btn-primary">Nastavi na potvrdu</a>
-        <a th:href="@{/proizvodi}" class="btn btn-link">Nastavi kupovinu</a>
-    </th:block>
+        <div class="col-lg-4">
+            <div class="card summary-card">
+                <div class="card-header">Pregled narudžbe</div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-3 text-muted">
+                        <span>Broj artikala</span><span th:text="${@korpa.brojKomada}">0</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-baseline border-top pt-3 mb-4">
+                        <span class="fw-semibold">Ukupno</span>
+                        <span class="price fs-4" th:text="${#numbers.formatDecimal(ukupno, 1, 'POINT', 2, 'COMMA')} + ' KM'">0,00 KM</span>
+                    </div>
+                    <a th:href="@{/korpa/potvrda}" class="btn btn-primary btn-lg w-100">
+                        Nastavi na potvrdu<i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+                    <p class="small text-muted text-center mt-3 mb-0" sec:authorize="isAnonymous()"><i class="bi bi-lock me-1" aria-hidden="true"></i>Za narudžbu je potrebna prijava.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

@@ -4,34 +4,61 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar('narudzbe')}"></nav>
 
-<main class="container">
-    <h1 class="mb-4">Narudžbe</h1>
+<main class="container" id="sadrzaj">
+    <header class="page-head">
+        <h1 sec:authorize="hasRole('ADMIN')">Sve narudžbe</h1>
+        <h1 sec:authorize="!hasRole('ADMIN')">Moje narudžbe</h1>
+        <p class="lead-sm" sec:authorize="hasRole('ADMIN')">Pregled narudžbi svih kupaca. Otvorite narudžbu da promijenite status.</p>
+        <p class="lead-sm" sec:authorize="!hasRole('ADMIN')">Historija vaših kupovina i status dostave.</p>
+    </header>
     <div th:replace="~{fragments/layout :: poruke}"></div>
 
-    <table class="table table-hover align-middle">
-        <thead>
-        <tr>
-            <th>Broj</th>
-            <th>Datum</th>
-            <th sec:authorize="hasRole('ADMIN')">Kupac</th>
-            <th>Status</th>
-            <th class="text-end">Ukupno</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="n : ${narudzbe}">
-            <td><a th:href="@{/narudzbe/{id}(id=${n.id})}" th:text="'#' + ${n.id}">#1</a></td>
-            <td th:text="${#temporals.format(n.kreirano, 'dd.MM.yyyy. HH:mm')}">01.01.2026. 12:00</td>
-            <td sec:authorize="hasRole('ADMIN')" th:text="${n.kupacIme}">Kupac</td>
-            <td><span class="badge text-bg-secondary" th:text="${n.status}">NOVA</span></td>
-            <td class="text-end"
-                th:text="${#numbers.formatDecimal(n.ukupno, 1, 'POINT', 2, 'COMMA')} + ' KM'">0,00 KM</td>
-        </tr>
-        <tr th:if="${#lists.isEmpty(narudzbe)}">
-            <td colspan="5" class="text-muted">Još nema narudžbi.</td>
-        </tr>
-        </tbody>
-    </table>
+    <div th:if="${#lists.isEmpty(narudzbe)}" class="card">
+        <div class="empty-state">
+            <span class="icon-chip"><i class="bi bi-receipt" aria-hidden="true"></i></span>
+            <h3>Još nema narudžbi</h3>
+            <p>Kada naručite nešto, narudžba će se pojaviti ovdje.</p>
+            <a th:href="@{/proizvodi}" class="btn btn-primary">Pogledaj proizvode</a>
+        </div>
+    </div>
+
+    <div class="card table-card" th:unless="${#lists.isEmpty(narudzbe)}">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                <tr>
+                    <th scope="col">Broj</th>
+                    <th scope="col">Datum</th>
+                    <th scope="col" sec:authorize="hasRole('ADMIN')">Kupac</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="text-end">Ukupno</th>
+                    <th scope="col"><span class="visually-hidden">Detalji</span></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="n : ${narudzbe}">
+                    <td><a th:href="@{/narudzbe/{id}(id=${n.id})}" class="fw-semibold" th:text="'#' + ${n.id}">#1</a></td>
+                    <td class="text-muted" th:text="${#temporals.format(n.kreirano, 'dd.MM.yyyy. HH:mm')}">01.01.2026. 12:00</td>
+                    <td sec:authorize="hasRole('ADMIN')">
+                        <span class="d-inline-flex align-items-center gap-2">
+                            <span class="ep-avatar" style="width:28px;height:28px;font-size:.75rem" aria-hidden="true"
+                                  th:text="${#strings.substring(n.kupacIme, 0, 1)}">A</span>
+                            <span th:text="${n.kupacIme}">Kupac</span>
+                        </span>
+                    </td>
+                    <td><th:block th:replace="~{fragments/layout :: status(${n.status})}"></th:block></td>
+                    <td class="text-end fw-semibold text-nowrap"
+                        th:text="${#numbers.formatDecimal(n.ukupno, 1, 'POINT', 2, 'COMMA')} + ' KM'">0,00 KM</td>
+                    <td class="text-end">
+                        <a th:href="@{/narudzbe/{id}(id=${n.id})}" class="btn btn-light btn-sm">Detalji</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

@@ -4,53 +4,78 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar('registracija')}"></nav>
 
-<main class="container" style="max-width: 540px">
-    <h1 class="mb-4">Registracija</h1>
-
-    <form th:action="@{/registracija}" th:object="${kupac}" method="post">
-        <div class="mb-3">
-            <label for="ime" class="form-label">Ime i prezime</label>
-            <input type="text" th:field="*{ime}" class="form-control" th:errorclass="is-invalid"
-                   maxlength="80" required>
-            <div class="invalid-feedback" th:errors="*{ime}">Greška</div>
-        </div>
-        <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <input type="email" th:field="*{email}" class="form-control" th:errorclass="is-invalid"
-                   maxlength="120" autocomplete="username" required>
-            <div class="invalid-feedback" th:errors="*{email}">Greška</div>
-        </div>
-        <div class="mb-3">
-            <label for="lozinka" class="form-label">Lozinka (barem 8 znakova)</label>
-            <!-- th:field na password polju namjerno ne vraća unesenu vrijednost u HTML -->
-            <input type="password" th:field="*{lozinka}" class="form-control" th:errorclass="is-invalid"
-                   minlength="8" autocomplete="new-password" required>
-            <div class="invalid-feedback" th:errors="*{lozinka}">Greška</div>
-        </div>
-        <div class="mb-3">
-            <label for="ulica" class="form-label">Ulica i broj</label>
-            <input type="text" th:field="*{ulica}" class="form-control" th:errorclass="is-invalid"
-                   maxlength="120" required>
-            <div class="invalid-feedback" th:errors="*{ulica}">Greška</div>
-        </div>
-        <div class="row">
-            <div class="col-sm-8 mb-3">
-                <label for="grad" class="form-label">Grad</label>
-                <input type="text" th:field="*{grad}" class="form-control" th:errorclass="is-invalid"
-                       maxlength="60" required>
-                <div class="invalid-feedback" th:errors="*{grad}">Greška</div>
+<main class="container" id="sadrzaj">
+    <div class="auth-wrap card overflow-hidden">
+        <div class="row g-0">
+            <div class="col-md-4 auth-side p-4 p-lg-5 d-flex flex-column">
+                <span class="ep-logo mb-4" style="background:rgba(255,255,255,.15)"><i class="bi bi-bag-heart-fill" aria-hidden="true"></i></span>
+                <h2 class="h3 mb-3">Napravite račun</h2>
+                <ul class="mt-2">
+                    <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Brža narudžba sa sačuvanom adresom</li>
+                    <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Preporuke na osnovu vaših kupovina</li>
+                    <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Praćenje statusa narudžbi</li>
+                </ul>
             </div>
-            <div class="col-sm-4 mb-3">
-                <label for="postanskiBroj" class="form-label">Poštanski broj</label>
-                <input type="text" th:field="*{postanskiBroj}" class="form-control" th:errorclass="is-invalid"
-                       maxlength="10" required>
-                <div class="invalid-feedback" th:errors="*{postanskiBroj}">Greška</div>
+            <div class="col-md-8 p-4 p-lg-5">
+                <h1 class="h3 mb-1">Registracija</h1>
+                <p class="text-muted mb-4">Sva polja su obavezna.</p>
+                <div th:replace="~{fragments/layout :: poruke}"></div>
+
+                <form th:action="@{/registracija}" th:object="${kupac}" method="post">
+                    <h2 class="h6 text-muted text-uppercase small fw-semibold mb-3">Podaci za prijavu</h2>
+                    <div class="mb-3">
+                        <label for="ime" class="form-label">Ime i prezime</label>
+                        <input type="text" th:field="*{ime}" class="form-control" th:errorclass="is-invalid"
+                               maxlength="80" autocomplete="name" required>
+                        <div class="invalid-feedback" th:errors="*{ime}">Greška</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" th:field="*{email}" class="form-control" th:errorclass="is-invalid"
+                                   maxlength="120" autocomplete="username" placeholder="ime@primjer.ba" required>
+                            <div class="invalid-feedback" th:errors="*{email}">Greška</div>
+                        </div>
+                        <div class="col-sm-6 mb-3">
+                            <label for="lozinka" class="form-label">Lozinka</label>
+                            <!-- th:field na password polju namjerno ne vraća unesenu vrijednost u HTML -->
+                            <input type="password" th:field="*{lozinka}" class="form-control" th:errorclass="is-invalid"
+                                   minlength="8" autocomplete="new-password" aria-describedby="lozinkaPomoc" required>
+                            <div id="lozinkaPomoc" class="form-text">Najmanje 8 znakova.</div>
+                            <div class="invalid-feedback" th:errors="*{lozinka}">Greška</div>
+                        </div>
+                    </div>
+
+                    <h2 class="h6 text-muted text-uppercase small fw-semibold mb-3 mt-2 pt-3 border-top">Adresa za dostavu</h2>
+                    <div class="mb-3">
+                        <label for="ulica" class="form-label">Ulica i broj</label>
+                        <input type="text" th:field="*{ulica}" class="form-control" th:errorclass="is-invalid"
+                               maxlength="120" autocomplete="street-address" required>
+                        <div class="invalid-feedback" th:errors="*{ulica}">Greška</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-8 mb-3">
+                            <label for="grad" class="form-label">Grad</label>
+                            <input type="text" th:field="*{grad}" class="form-control" th:errorclass="is-invalid"
+                                   maxlength="60" autocomplete="address-level2" required>
+                            <div class="invalid-feedback" th:errors="*{grad}">Greška</div>
+                        </div>
+                        <div class="col-sm-4 mb-4">
+                            <label for="postanskiBroj" class="form-label">Poštanski broj</label>
+                            <input type="text" th:field="*{postanskiBroj}" class="form-control" th:errorclass="is-invalid"
+                                   maxlength="10" autocomplete="postal-code" inputmode="numeric" required>
+                            <div class="invalid-feedback" th:errors="*{postanskiBroj}">Greška</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100">Registruj se</button>
+                </form>
+                <p class="text-center text-muted mt-4 mb-0">Već imate račun? <a th:href="@{/prijava}" class="fw-semibold">Prijavite se</a></p>
             </div>
         </div>
-
-        <button type="submit" class="btn btn-primary">Registruj se</button>
-        <a th:href="@{/prijava}" class="btn btn-link">Već imate račun?</a>
-    </form>
+    </div>
 </main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

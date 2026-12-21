@@ -4,19 +4,31 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar('kategorije')}"></nav>
 
-<main class="container" style="max-width: 540px">
-    <h1 class="mb-4">Uredi kategoriju</h1>
+<main class="container" id="sadrzaj" style="max-width: 560px">
+    <header class="page-head">
+        <nav aria-label="Putanja">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a th:href="@{/kategorije}">Kategorije</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Uredi</li>
+            </ol>
+        </nav>
+        <h1>Uredi kategoriju</h1>
+    </header>
     <div th:replace="~{fragments/layout :: poruke}"></div>
 
-    <form th:action="@{/kategorije/{id}(id=${kategorija.id})}" method="post">
-        <div class="mb-3">
-            <label for="naziv" class="form-label">Naziv</label>
+    <form th:action="@{/kategorije/{id}(id=${kategorija.id})}" method="post" class="card">
+        <div class="card-body p-4">
+            <label for="naziv" class="form-label">Naziv<span class="req" aria-hidden="true">*</span></label>
             <input type="text" id="naziv" name="naziv" class="form-control" th:value="${kategorija.naziv}"
                    maxlength="60" required>
         </div>
-        <button type="submit" class="btn btn-primary">Sačuvaj</button>
-        <a th:href="@{/kategorije}" class="btn btn-link">Odustani</a>
+        <div class="card-footer bg-transparent d-flex justify-content-end gap-2 p-3">
+            <a th:href="@{/kategorije}" class="btn btn-light">Odustani</a>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>Sačuvaj</button>
+        </div>
     </form>
 </main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>
