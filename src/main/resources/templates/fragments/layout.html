@@ -489,7 +489,7 @@
 
 <!-- Ikona za kategoriju (po id-u, jer kategorije nemaju svoju sliku) -->
 <i th:fragment="ikona(id)" class="bi" aria-hidden="true"
-   th:with="ikone=${ {'bi-basket2', 'bi-tv', 'bi-laptop', 'bi-house-gear', 'bi-book', 'bi-bicycle'} }"
+   th:with="ikone=${ {'bi-snow', 'bi-tv', 'bi-laptop', 'bi-cup-hot', 'bi-phone', 'bi-lightbulb'} }"
    th:classappend="${ikone[id.intValue() % 6]}"></i>
 
 <!-- Slika proizvoda; ako je nema ili se ne učita, ostaje podloga s ikonom kategorije.

@@ -3,51 +3,348 @@
 <head th:replace="~{fragments/layout :: head('Početna')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar('pocetna')}"></nav>
+<main class="container pt-4" id="sadrzaj">
 
-<main class="container">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="m-0">EP Shop</h1>
-        <form sec:authorize="hasRole('ADMIN')" th:action="@{/preporuke/sinhronizuj}" method="post">
-            <button type="submit" class="btn btn-sm btn-outline-secondary">Sinhronizuj Neo4j</button>
-        </form>
-    </div>
     <div th:replace="~{fragments/layout :: poruke}"></div>
 
+    <!-- Alati za administratora -->
+
+    <section sec:authorize="hasRole('ADMIN')" class="admin-bar p-3 mb-4 d-flex flex-column flex-md-row align-items-md-center gap-3">
+
+        <span class="icon-chip"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+
+        <div class="flex-grow-1">
+
+            <h2 class="h6 mb-1">Administracija</h2>
+
+            <div class="small text-muted">Ako je Neo4j bio ugašen ili su podaci mijenjani direktno u bazi, ponovo izgradite graf.</div>
+
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <a th:href="@{/proizvodi/novi}" class="btn btn-light btn-sm"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Novi proizvod</a>
+
+            <a th:href="@{/narudzbe}" class="btn btn-light btn-sm"><i class="bi bi-receipt me-1" aria-hidden="true"></i>Narudžbe</a>
+
+            <form th:action="@{/preporuke/sinhronizuj}" method="post">
+
+                <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>Sinhronizuj Neo4j</button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Promo slider + dva bannera -->
+
+    <div class="row g-3">
+
+        <div class="col-lg-8">
+
+            <div id="promo" class="carousel slide promo h-100" data-bs-ride="carousel" data-bs-interval="7000">
+
+                <div class="carousel-indicators">
+
+                    <button type="button" data-bs-target="#promo" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slajd 1"></button>
+
+                    <button type="button" data-bs-target="#promo" data-bs-slide-to="1" aria-label="Slajd 2"></button>
+
+                    <button type="button" data-bs-target="#promo" data-bs-slide-to="2" aria-label="Slajd 3"></button>
+
+                </div>
+
+                <div class="carousel-inner h-100">
+
+                    <div class="carousel-item active h-100">
+
+                        <div class="promo-slide promo-a">
+
+                            <div class="txt">
+
+                                <span class="kicker">Novo · Neo4j preporuke</span>
+
+                                <h2 class="mb-3">Kupci koji su kupili ovo, kupili su i…</h2>
+
+                                <p class="mb-4">Graf kupovina povezuje kupce, narudžbe i proizvode i predlaže ono što bi vam se moglo svidjeti.</p>
+
+                                <a th:href="@{/proizvodi}" class="btn btn-light btn-lg">Pogledaj ponudu</a>
+
+                            </div>
+
+                            <svg class="art" viewBox="0 0 400 270" aria-hidden="true">
+
+                                <g stroke="rgba(255,255,255,.5)" stroke-width="2">
+
+                                    <line x1="55" y1="75" x2="175" y2="60"/><line x1="55" y1="195" x2="175" y2="210"/>
+
+                                    <line x1="175" y1="60" x2="315" y2="40"/><line x1="175" y1="60" x2="295" y2="135"/>
+
+                                    <line x1="175" y1="210" x2="295" y2="135"/><line x1="175" y1="210" x2="320" y2="230"/>
+
+                                </g>
+
+                                <g font-family="Inter, sans-serif" font-size="10" font-weight="800" text-anchor="middle">
+
+                                    <circle cx="55" cy="75" r="30" fill="#fff"/><text x="55" y="79" fill="#b00f14">Kupac</text>
+
+                                    <circle cx="55" cy="195" r="30" fill="#fff"/><text x="55" y="199" fill="#b00f14">Kupac</text>
+
+                                    <circle cx="175" cy="60" r="33" fill="#1c1f26"/><text x="175" y="64" fill="#fff">Narudžba</text>
+
+                                    <circle cx="175" cy="210" r="33" fill="#1c1f26"/><text x="175" y="214" fill="#fff">Narudžba</text>
+
+                                    <circle cx="315" cy="40" r="31" fill="#ffc400"/><text x="315" y="44" fill="#1f2937">Proizvod</text>
+
+                                    <circle cx="295" cy="135" r="38" fill="#ffc400"/><text x="295" y="139" fill="#1f2937">Proizvod</text>
+
+                                    <circle cx="320" cy="230" r="31" fill="#ffc400"/><text x="320" y="234" fill="#1f2937">Proizvod</text>
+
+                                </g>
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                    <div class="carousel-item h-100">
+
+                        <div class="promo-slide promo-b">
+
+                            <div class="txt">
+
+                                <span class="kicker">Najprodavanije</span>
+
+                                <h2 class="mb-3">Ono što svi kupuju, na jednom mjestu</h2>
+
+                                <p class="mb-4">Pogledajte proizvode koji se najčešće pojavljuju u narudžbama.</p>
+
+                                <a href="#najprodavaniji" class="btn btn-primary btn-lg">Pogledaj najprodavanije</a>
+
+                            </div>
+
+                            <i class="bi bi-fire art text-center" style="font-size:13rem;color:rgba(255,196,0,.85)" aria-hidden="true"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="carousel-item h-100">
+
+                        <div class="promo-slide promo-c">
+
+                            <div class="txt">
+
+                                <span class="kicker">Vaš račun</span>
+
+                                <h2 class="mb-3">Preporuke napravljene samo za vas</h2>
+
+                                <p class="mb-4">Prijavite se i na početnoj ćete vidjeti proizvode koje kupuju kupci sličnog ukusa.</p>
+
+                                <a sec:authorize="isAnonymous()" th:href="@{/registracija}" class="btn btn-light btn-lg">Napravi račun</a>
+
+                                <a sec:authorize="isAuthenticated()" th:href="@{/narudzbe}" class="btn btn-light btn-lg">Moje narudžbe</a>
+
+                            </div>
+
+                            <i class="bi bi-person-heart art text-center" style="font-size:13rem;color:rgba(255,255,255,.8)" aria-hidden="true"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#promo" data-bs-slide="prev">
+
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Prethodni</span></button>
+
+                <button class="carousel-control-next" type="button" data-bs-target="#promo" data-bs-slide="next">
+
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Sljedeći</span></button>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="row g-3 h-100">
+
+                <div class="col-sm-6 col-lg-12">
+
+                    <a href="#zadnji-komadi" class="side-banner sb-a">
+
+                        <i class="bi bi-hourglass-split big" aria-hidden="true"></i>
+
+                        <h3>Zadnji komadi</h3>
+
+                        <p>Proizvodi kojih je ostalo manje od 10</p>
+
+                        <span class="go">Pogledaj <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+
+                    </a>
+
+                </div>
+
+                <div class="col-sm-6 col-lg-12">
+
+                    <a th:href="@{/kategorije}" class="side-banner sb-b">
+
+                        <i class="bi bi-grid-3x3-gap big" aria-hidden="true"></i>
+
+                        <h3>Sve kategorije</h3>
+
+                        <p>Od TV-a do bijele tehnike</p>
+
+                        <span class="go">Istraži <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Kategorije -->
+
+    <section class="mt-5" aria-labelledby="naslov-kategorije">
+
+        <div class="section-title">
+
+            <h2 id="naslov-kategorije">Kupujte po kategorijama</h2>
+
+            <a th:href="@{/kategorije}" class="more">Sve kategorije <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+
+        </div>
+
+        <div class="row row-cols-3 row-cols-md-6 g-2 g-md-3">
+
+            <div class="col" th:each="k : ${@kategorijaService.findAll()}">
+
+                <a th:href="@{/proizvodi(kategorijaId=${k.id})}" class="cat-tile" th:classappend="'ton-' + ${k.id.intValue() % 6}">
+
+                    <span class="circle"><i th:replace="~{fragments/layout :: ikona(${k.id})}"></i></span>
+
+                    <span th:text="${k.naziv}">Kategorija</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
     <th:block th:if="${preporuceno != null}">
-        <div th:replace="~{fragments/layout :: preporuke('Preporučeno za vas', ${preporuceno}, 'Naručite nešto da dobijete preporuke.')}"></div>
+
+        <div th:replace="~{fragments/layout :: preporuke('Preporučeno za vas', ${preporuceno}, 'Još nemamo dovoljno podataka. Naručite nešto i ovdje ćete vidjeti proizvode koje kupuju kupci sličnog ukusa.')}"></div>
+
     </th:block>
 
-    <div class="row g-4">
-        <div class="col-md-6">
-            <div class="card h-100">
-                <div class="card-header">Najprodavaniji proizvodi</div>
-                <ul class="list-group list-group-flush">
-                    <li th:each="p : ${najprodavaniji}" class="list-group-item">
-                        <a th:href="@{/proizvodi/{id}(id=${p.id})}" th:text="${p.naziv}">Proizvod</a>
-                    </li>
-                    <li th:if="${#lists.isEmpty(najprodavaniji)}" class="list-group-item text-muted">
-                        Još nema narudžbi.
-                    </li>
-                </ul>
-            </div>
+    <!-- Najprodavaniji -->
+
+    <section class="mt-5" id="najprodavaniji" aria-labelledby="naslov-najprodavaniji">
+
+        <div class="section-title">
+
+            <h2 id="naslov-najprodavaniji"><i class="bi bi-fire me-2 text-primary" aria-hidden="true"></i>Najprodavaniji proizvodi</h2>
+
+            <a th:href="@{/proizvodi}" class="more">Svi proizvodi <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+
         </div>
 
-        <div class="col-md-6">
-            <div class="card h-100">
-                <div class="card-header">Pred nestankom (manje od 10 komada)</div>
-                <ul class="list-group list-group-flush">
-                    <li th:each="p : ${predNestankom}"
-                        class="list-group-item d-flex justify-content-between">
-                        <a th:href="@{/proizvodi/{id}(id=${p.id})}" th:text="${p.naziv}">Proizvod</a>
-                        <span class="badge text-bg-warning" th:text="${p.naStanju} + ' kom'">0 kom</span>
-                    </li>
-                    <li th:if="${#lists.isEmpty(predNestankom)}" class="list-group-item text-muted">
-                        Svih proizvoda ima dovoljno.
-                    </li>
-                </ul>
-            </div>
+        <div th:if="${#lists.isEmpty(najprodavaniji)}" class="card">
+
+            <div class="card-body text-muted"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Još nema narudžbi.</div>
+
         </div>
-    </div>
+
+        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-2 g-md-3" th:unless="${#lists.isEmpty(najprodavaniji)}">
+
+            <div class="col" th:each="p : ${najprodavaniji}">
+
+                <div th:replace="~{fragments/layout :: kartica(${p})}"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Banner: kako rade preporuke -->
+
+    <section class="wide-banner p-4 p-lg-5 mt-5" aria-labelledby="naslov-kako">
+
+        <div class="row g-4 align-items-center">
+
+            <div class="col-lg-4">
+
+                <span class="kicker d-inline-block mb-2 px-2 py-1 rounded-1 fw-bold small text-uppercase" style="background:#ffc400;color:#1f2937;letter-spacing:.08em">Kako radi?</span>
+
+                <h2 id="naslov-kako" class="h3 text-white mb-2">Preporuke iz grafa kupovina</h2>
+
+                <p class="mb-0" style="color:rgba(255,255,255,.75)">Svaka narudžba se upisuje u Neo4j graf. Iz njega čitamo šta se kupuje zajedno.</p>
+
+            </div>
+
+            <div class="col-lg-8">
+
+                <div class="row g-4">
+
+                    <div class="col-md-4 feat"><i class="bi bi-people" aria-hidden="true"></i>
+
+                        <div><strong>Kupci su kupili i…</strong><span>Šta su još naručili kupci istog proizvoda.</span></div></div>
+
+                    <div class="col-md-4 feat"><i class="bi bi-tags" aria-hidden="true"></i>
+
+                        <div><strong>Slični proizvodi</strong><span>Najviše zajedničkih kategorija.</span></div></div>
+
+                    <div class="col-md-4 feat"><i class="bi bi-person-heart" aria-hidden="true"></i>
+
+                        <div><strong>Preporučeno za vas</strong><span>Na osnovu kupaca sličnog ukusa.</span></div></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Zadnji komadi -->
+
+    <section class="mt-5" id="zadnji-komadi" aria-labelledby="naslov-zadnji">
+
+        <div class="section-title">
+
+            <h2 id="naslov-zadnji"><i class="bi bi-hourglass-split me-2 text-primary" aria-hidden="true"></i>Zadnji komadi <span class="text-muted fw-semibold fs-6">(manje od 10 kom)</span></h2>
+
+        </div>
+
+        <div th:if="${#lists.isEmpty(predNestankom)}" class="card">
+
+            <div class="card-body text-muted"><i class="bi bi-check-circle me-2 text-success" aria-hidden="true"></i>Svih proizvoda ima dovoljno.</div>
+
+        </div>
+
+        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-5 g-2 g-md-3" th:unless="${#lists.isEmpty(predNestankom)}">
+
+            <div class="col" th:each="p : ${predNestankom}">
+
+                <div th:replace="~{fragments/layout :: kartica(${p})}"></div>
+
+            </div>
+
+        </div>
+
+    </section>
 </main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>
