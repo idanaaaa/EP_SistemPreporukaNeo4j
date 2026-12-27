@@ -53,7 +53,21 @@ INSERT INTO proizvod_kategorija (proizvod_id, kategorija_id) VALUES
                                                                  (12, 6),
                                                                  (13, 5),
                                                                  (14, 5);
-
+-- Slike proizvoda: Amazon Berkeley Objects (c) Amazon.com, licenca CC BY 4.0
+UPDATE proizvod SET slika_url = 'https://amazon-berkeley-objects.s3.amazonaws.com/images/original/e4/e4040789.jpg' WHERE id = 1;
+UPDATE proizvod SET slika_url = 'https://amazon-berkeley-objects.s3.amazonaws.com/images/original/19/192919bd.jpg' WHERE id = 2;
+UPDATE proizvod SET slika_url = 'https://amazon-berkeley-objects.s3.amazonaws.com/images/original/dd/dd5960fa.jpg' WHERE id = 3;
+UPDATE proizvod SET slika_url = 'https://amazon-berkeley-objects.s3.amazonaws.com/images/original/96/96f7dd61.jpg' WHERE id = 4;
+UPDATE proizvod SET slika_url = 'https://amazon-berkeley-objects.s3.amazonaws.com/images/original/92/92b9fc0d.jpg' WHERE id = 5;
+UPDATE proizvod SET slika_url = 'https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d5/d591852d.jpg' WHERE id = 6;
+UPDATE proizvod SET slika_url = 'https://amazon-berkeley-objects.s3.amazonaws.com/images/original/5c/5cffa7f5.jpg' WHERE id = 7;
+UPDATE proizvod SET slika_url = 'https://amazon-berkeley-objects.s3.amazonaws.com/images/original/b2/b23ed696.jpg' WHERE id = 8;
+UPDATE proizvod SET slika_url = 'https://amazon-berkeley-objects.s3.amazonaws.com/images/original/70/708ddf40.jpg' WHERE id = 9;
+UPDATE proizvod SET slika_url = 'https://amazon-berkeley-objects.s3.amazonaws.com/images/original/aa/aa7cc2a8.jpg' WHERE id = 10;
+UPDATE proizvod SET slika_url = 'https://amazon-berkeley-objects.s3.amazonaws.com/images/original/b4/b4ff14f2.jpg' WHERE id = 11;
+UPDATE proizvod SET slika_url = 'https://amazon-berkeley-objects.s3.amazonaws.com/images/original/5e/5edf3a45.jpg' WHERE id = 12;
+UPDATE proizvod SET slika_url = 'https://amazon-berkeley-objects.s3.amazonaws.com/images/original/50/50d1f9d4.jpg' WHERE id = 13;
+UPDATE proizvod SET slika_url = 'https://amazon-berkeley-objects.s3.amazonaws.com/images/original/d3/d3737f6d.jpg' WHERE id = 14;
 -- Customers
 INSERT INTO kupac (id, ime, email, ulica, grad, postanski_broj, kreirano) VALUES
                                                                               (1, 'Amra Hodzic',      'amra.hodzic@example.com',      '12 Zmaja od Bosne St', 'Sarajevo',   '71000', '2026-06-10 09:15:00'),
