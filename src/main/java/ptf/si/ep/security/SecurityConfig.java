@@ -49,7 +49,7 @@ public class SecurityConfig {
                         .requestMatchers("/proizvodi/novi", "/proizvodi/*/uredi", "/kategorije/*/uredi", "/preporuke/**").hasRole(ADMIN)
                         .requestMatchers(HttpMethod.GET, "/proizvodi", "/proizvodi/*", "/kategorije").permitAll()
                         .requestMatchers("/proizvodi/**", "/kategorije/**", "/narudzbe/*/status").hasRole(ADMIN)
-                        .requestMatchers("/", "/error", "/prijava", "/registracija").permitAll()
+                        .requestMatchers("/", "/error", "/prijava", "/registracija", "/slike/**").permitAll()
                         .requestMatchers("/korpa", "/korpa/dodaj", "/korpa/*/kolicina", "/korpa/*/ukloni").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(form -> form
